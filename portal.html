@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة اللاعب | 𝐊𝐀𝐈 ʷᵘˢʰᵘ ᵏᵘⁿᵍ ᶠᵘ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+</head>
+<body class="portal-body">
+  <div class="top-gold-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="العودة للرئيسية">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 17C14 14 20 10 24 6C28 10 34 14 42 17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10 24C16 21.5 20.5 19 24 16C27.5 19 32 21.5 38 24" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M15 24V38M33 24V38M11 38H37" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="24" cy="31" r="3" fill="#D4AF37"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" dir="ltr">𝐊𝐀𝐈 ʷᵘˢʰᵘ ᵏᵘⁿᵍ ᶠᵘ</span>
+          <span class="brand-slogan">قوة. ثقة. إنضباط</span>
+        </span>
+      </a>
+
+      <div class="portal-header-actions">
+        <a href="/" class="btn btn-outline-gold">العودة للموقع العام</a>
+        <button type="button" id="logoutBtn" class="btn btn-primary" hidden>تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container portal-main">
+    <!-- ==================== AUTH VIEW ==================== -->
+    <section id="authView" class="auth-card" aria-label="تسجيل الدخول">
+      <div class="auth-header">
+        <span class="section-tag">بوابة الأعضاء</span>
+        <h1>تسجيل الدخول — بوابة اللاعب</h1>
+        <p>سجّل دخولك للوصول إلى ملفك الشخصي، حضورك، اشتراكك، ومعرضك الخاص.</p>
+      </div>
+
+      <div id="authAlert" class="portal-alert" hidden role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-panel">
+        <div class="form-group">
+          <label for="loginIdentifier">كود اللاعب أو اسم المستخدم</label>
+          <input type="text" id="loginIdentifier" required autocomplete="username" placeholder="أدخل كود اللاعب أو اسم المستخدم" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+      </form>
+    </section>
+
+    <!-- ==================== COACH PHASE 4 NOTICE (IF COACH LOGS IN HERE) ==================== -->
+    <section id="coachNoticeView" class="auth-card" hidden>
+      <div class="auth-header">
+        <span class="section-tag">تنويه المرحلة الثالثة</span>
+        <h2 id="coachWelcomeName">مرحباً بك</h2>
+        <p>تم تسجيل الدخول بنجاح بصلاحيات الإدارة/التدريب. واجهات بوابتي الكابتن أحمد والكابتن مؤمن ستُبنى في <strong>المرحلة الرابعة</strong> بعد اعتماد المرحلة الثالثة.</p>
+      </div>
+    </section>
+
+    <!-- ==================== PLAYER DASHBOARD VIEW ==================== -->
+    <section id="playerDashboard" class="dashboard-wrap" hidden aria-label="لوحة تحكم اللاعب">
+      <div class="dashboard-banner">
+        <div>
+          <span class="section-tag">بوابة اللاعب</span>
+          <h1 id="playerGreeting">مرحباً</h1>
+          <div class="player-meta-chips">
+            <span class="meta-chip">كود اللاعب: <strong id="metaCode">—</strong></span>
+            <span class="meta-chip">الحزام: <strong id="metaBelt">—</strong></span>
+            <span class="meta-chip">الحالة: <strong id="metaStatus">معتمد</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Navigation Tabs -->
+      <nav class="dash-nav" role="tablist" aria-label="أقسام بوابة اللاعب">
+        <button type="button" class="dash-tab active" data-dash-tab="profile">الملف الشخصي</button>
+        <button type="button" class="dash-tab" data-dash-tab="attendance">الحضور</button>
+        <button type="button" class="dash-tab" data-dash-tab="subscriptions">الاشتراك</button>
+        <button type="button" class="dash-tab" data-dash-tab="events">الفعاليات</button>
+        <button type="button" class="dash-tab" data-dash-tab="gallery">معرضي الخاص</button>
+        <button type="button" class="dash-tab" data-dash-tab="honor">لوحة الشرف</button>
+        <button type="button" class="dash-tab" data-dash-tab="review">إرسال تقييم</button>
+      </nav>
+
+      <!-- 1. Profile -->
+      <div class="dash-panel active" data-dash-panel="profile">
+        <h2>الملف الشخصي</h2>
+        <p class="panel-note">يمكنك تعديل رقم الهاتف والنبذة الشخصية فقط. الحقول الإدارية (الكود والحزام والحالة) تُدار من قِبل المدرب.</p>
+        <div id="profileAlert" class="portal-alert" hidden></div>
+        <form id="profileForm" class="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>الاسم الكامل (للقراءة فقط)</label>
+              <input type="text" id="profFullName" disabled />
+            </div>
+            <div class="form-group">
+              <label>كود اللاعب (للقراءة فقط)</label>
+              <input type="text" id="profCode" disabled dir="ltr" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profPhone">رقم الهاتف (قابل للتعديل)</label>
+              <input type="tel" id="profPhone" required dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label>الحزام (للقراءة فقط)</label>
+              <input type="text" id="profBelt" disabled />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="profBio">نبذة شخصية (قابل للتعديل)</label>
+            <textarea id="profBio" rows="3" placeholder="أهدافك أو نبذة قصيرة..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">حفظ التعديلات المسموحة</button>
+        </form>
+      </div>
+
+      <!-- 2. Attendance (Read-Only) -->
+      <div class="dash-panel" data-dash-panel="attendance" hidden>
+        <h2>سجل الحضور (للقراءة فقط)</h2>
+        <div id="attendanceList" class="data-list"></div>
+      </div>
+
+      <!-- 3. Subscriptions (Read-Only) -->
+      <div class="dash-panel" data-dash-panel="subscriptions" hidden>
+        <h2>حالة الاشتراك (للقراءة فقط)</h2>
+        <div id="subscriptionsList" class="data-list"></div>
+      </div>
+
+      <!-- 4. Events -->
+      <div class="dash-panel" data-dash-panel="events" hidden>
+        <h2>الفعاليات والبطولات</h2>
+        <div id="eventsList" class="cards-grid"></div>
+      </div>
+
+      <!-- 5. Private Gallery -->
+      <div class="dash-panel" data-dash-panel="gallery" hidden>
+        <h2>معرض الصور الخاص</h2>
+        <p class="panel-note">هذه الصور خاصة بك فقط ومحمية بصلاحيات الخادم.</p>
+        <div id="galleryList" class="gallery-grid"></div>
+      </div>
+
+      <!-- 6. Hall of Honor -->
+      <div class="dash-panel" data-dash-panel="honor" hidden>
+        <h2>لوحة الشرف</h2>
+        <div id="honorList" class="cards-grid"></div>
+      </div>
+
+      <!-- 7. Submit Review -->
+      <div class="dash-panel" data-dash-panel="review" hidden>
+        <h2>إرسال تقييم للأكاديمية</h2>
+        <p class="panel-note">تُراجع التقييمات من قِبل الإدارة قبل نشرها في قسم التقييمات العام.</p>
+        <div id="reviewAlert" class="portal-alert" hidden></div>
+        <form id="playerReviewForm" class="profile-form">
+          <div class="form-group">
+            <label for="reviewRating">التقييم (من 1 إلى 5)</label>
+            <select id="reviewRating" required>
+              <option value="5">5 نجوم — ممتاز</option>
+              <option value="4">4 نجوم — جيد جداً</option>
+              <option value="3">3 نجوم — جيد</option>
+              <option value="2">2 نجمتان — مقبول</option>
+              <option value="1">1 نجمة — ضعيف</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reviewComment">رأيك وتجربتك</label>
+            <textarea id="reviewComment" rows="3" required placeholder="اكتب رأيك في التدريب والأكاديمية..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">إرسال التقييم للمراجعة</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/portal.js"></script>
+</body>
+</html>
